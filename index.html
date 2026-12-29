@@ -27,6 +27,10 @@
                 Sign In
             </button>
 
+            <button class="login-btn" id="adminButton">
+                Admin
+            </button>
+
             <span id="userName" style="display: none;"></span>
         </div>
     </header>
@@ -149,6 +153,24 @@
                 Already have an account?
                 <button id="backToLogin">Sign In</button>
             </p>
+
+        </div>
+
+    </div>
+
+    <!-- Admin Dashboard -->
+
+    <div id="adminModal" class="login-modal" style="display: none;">
+
+        <div class="login-box">
+
+            <button id="closeAdmin" class="close-login">✖</button>
+
+            <h2>Admin Dashboard</h2>
+
+            <p>Manage Your Games</p>
+
+            <div id="adminGamesList"></div>
 
         </div>
 

@@ -331,3 +331,23 @@ localStorage.setItem("users", JSON.stringify(savedUsers));
 signupMessage.textContent = "Account created successfully!";
 signupMessage.style.color = "#00c896";
 });
+
+// Admin Dashboard
+
+const adminButton = document.getElementById("adminButton");
+const adminModal = document.getElementById("adminModal");
+const closeAdmin = document.getElementById("closeAdmin");
+
+adminButton.addEventListener("click", () => {
+    adminModal.style.display = "flex";
+});
+
+closeAdmin.addEventListener("click", () => {
+    adminModal.style.display = "none";
+});
+
+adminModal.addEventListener("click", (event) => {
+    if (event.target === adminModal) {
+        adminModal.style.display = "none";
+    }
+});
