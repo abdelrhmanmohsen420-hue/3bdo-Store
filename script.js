@@ -340,6 +340,7 @@ const closeAdmin = document.getElementById("closeAdmin");
 
 adminButton.addEventListener("click", () => {
     adminModal.style.display = "flex";
+    displayAdminGames();
 });
 
 closeAdmin.addEventListener("click", () => {
@@ -351,3 +352,82 @@ adminModal.addEventListener("click", (event) => {
         adminModal.style.display = "none";
     }
 });
+// Admin Add Game System
+
+const newGameName = document.getElementById("newGameName");
+const newGameCategory = document.getElementById("newGameCategory");
+const newGamePrice = document.getElementById("newGamePrice");
+const newGameIcon = document.getElementById("newGameIcon");
+
+const addGameButton = document.getElementById("addGameButton");
+
+addGameButton.addEventListener("click", () => {
+
+    if (
+        newGameName.value.trim() === "" ||
+        newGamePrice.value === "" ||
+        newGameIcon.value.trim() === ""
+    ) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    const newGame = {
+        name: newGameName.value.trim(),
+        category: newGameCategory.value,
+        price: Number(newGamePrice.value),
+        icon: newGameIcon.value.trim()
+    };
+
+    games.push(newGame);
+
+    displayGames(games);
+
+    displayAdminGames();
+
+    alert("Game added successfully!");
+
+});
+// Display Games in Admin Dashboard
+
+const adminGamesList = document.getElementById("adminGamesList");
+
+function displayAdminGames() {
+
+    adminGamesList.innerHTML = "";
+
+    games.forEach((game, index) => {
+
+        adminGamesList.innerHTML += `
+    <div class="admin-game">
+        <span>${game.icon} ${game.name}</span>
+        <span>$${game.price.toFixed(2)}</span>
+
+        <button onclick="deleteGame(${index})">
+            Delete
+        </button>
+    </div>
+`;
+
+    });
+
+}
+function deleteGame(index) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this game?"
+    );
+
+    if (confirmDelete) {
+
+        games.splice(index, 1);
+
+        displayGames(games);
+
+        displayAdminGames();
+
+        alert("Game deleted successfully!");
+
+    }
+
+}
