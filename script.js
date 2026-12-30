@@ -1,11 +1,54 @@
 
+
 const games = [
-    { name: "Grand Theft Auto V", category: "Action", price: 19.99, icon: "🚗" },
-    { name: "Red Dead Redemption 2", category: "Adventure", price: 29.99, icon: "🤠" },
-    { name: "Forza Horizon 5", category: "Racing", price: 39.99, icon: "🏎️" },
-    { name: "Minecraft", category: "Adventure", price: 14.99, icon: "⛏️" },
-    { name: "Cyberpunk 2077", category: "Action", price: 34.99, icon: "🤖" },
-    { name: "Need for Speed", category: "Racing", price: 24.99, icon: "🏁" }
+    {
+        name: "Grand Theft Auto V",
+        category: "Action",
+        price: 3.99,
+        icon: "🚗",
+        downloadUrl: "",
+        fileSize: "110 GB"
+    },
+    {
+        name: "Red Dead Redemption 2",
+        category: "Adventure",
+        price: 3.99,
+        icon: "🤠",
+        downloadUrl: "",
+        fileSize: "120 GB"
+    },
+    {
+        name: "Forza Horizon 5",
+        category: "Racing",
+        price: 3.99,
+        icon: "🏎️",
+        downloadUrl: "",
+        fileSize: "110 GB"
+    },
+    {
+        name: "Minecraft",
+        category: "Adventure",
+        price: 4.99,
+        icon: "⛏️",
+        downloadUrl: "",
+        fileSize: "2 GB"
+    },
+    {
+        name: "Cyberpunk 2077",
+        category: "Action",
+        price: 4.99,
+        icon: "🤖",
+        downloadUrl: "",
+        fileSize: "70 GB"
+    },
+    {
+        name: "Need for Speed",
+        category: "Racing",
+        price: 4.99,
+        icon: "🏁",
+        downloadUrl: "",
+        fileSize: "50 GB"
+    }
 ];
 
 const gamesGrid = document.getElementById("gamesGrid");
@@ -16,6 +59,8 @@ const gameDetails = document.getElementById("gameDetails");
 const detailName = document.getElementById("detailName");
 const detailCategory = document.getElementById("detailCategory");
 const detailPrice = document.getElementById("detailPrice");
+const detailSize = document.getElementById("detailSize");
+const downloadButton = document.getElementById("downloadButton");
 const backButton = document.getElementById("backButton");
 const addToCart = document.getElementById("addToCart");
 
@@ -35,7 +80,7 @@ function openGameDetails(game) {
     detailName.textContent = game.name;
     detailCategory.textContent = game.category;
     detailPrice.textContent = "$" + game.price.toFixed(2);
-
+    detailSize.textContent = game.fileSize;
     gamesGrid.style.display = "none";
     gameDetails.style.display = "block";
 }
